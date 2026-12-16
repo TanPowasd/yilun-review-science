@@ -1,0 +1,65 @@
+{
+  "collapse-filter": true,
+  "search": "",
+  "showTags": false,
+  "showAttachments": false,
+  "hideUnresolved": false,
+  "showOrphans": true,
+  "collapse-color-groups": false,
+  "colorGroups": [
+    {
+      "query": "file:首页 OR file:PROGRESS OR path:/^README\\.md$/",
+      "color": {
+        "a": 1,
+        "rgb": 12158044
+      }
+    },
+    {
+      "query": "path:math",
+      "color": {
+        "a": 1,
+        "rgb": 5928344
+      }
+    },
+    {
+      "query": "path:physics",
+      "color": {
+        "a": 1,
+        "rgb": 8220300
+      }
+    },
+    {
+      "query": "path:biology",
+      "color": {
+        "a": 1,
+        "rgb": 6521458
+      }
+    },
+    {
+      "query": "path:chemistry",
+      "color": {
+        "a": 1,
+        "rgb": 10388058
+      }
+    },
+    {
+      "query": "path:骗分导论",
+      "color": {
+        "a": 1,
+        "rgb": 10251372
+      }
+    }
+  ],
+  "collapse-display": true,
+  "showArrow": false,
+  "textFadeMultiplier": 0,
+  "nodeSizeMultiplier": 1,
+  "lineSizeMultiplier": 1,
+  "collapse-forces": true,
+  "centerStrength": 0.518713248970312,
+  "repelStrength": 10,
+  "linkStrength": 1,
+  "linkDistance": 250,
+  "scale": 1,
+  "close": true
+}

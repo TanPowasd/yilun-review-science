@@ -1,0 +1,216 @@
+/* ==========================================================================
+   03-academic-callouts.css — Quiet Editorial Callouts & Grid Layout
+   Restrained neutral callouts ([!intuition], [!pitfall], [!theorem], [!model],
+   [!trick]) with 2px muted left border + structural [!multi-column] /
+   [!blank-container] / [!card] rules.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Quiet Editorial Academic Callouts
+   -------------------------------------------------------------------------- */
+.callout:is(
+  [data-callout="intuition"],
+  [data-callout="pitfall"],
+  [data-callout="theorem"],
+  [data-callout="model"],
+  [data-callout="trick"]
+) {
+  --callout-border-width: 0px;
+  --callout-blend-mode: normal;
+  border-radius: 4px;
+  padding: 0;
+  margin: 0.95rem 0;
+  border: 1px solid var(--background-modifier-border);
+  border-left: 2px solid var(--interactive-accent);
+  background-color: var(--background-secondary);
+  box-shadow: none;
+}
+
+.callout:is(
+  [data-callout="intuition"],
+  [data-callout="pitfall"],
+  [data-callout="theorem"],
+  [data-callout="model"],
+  [data-callout="trick"]
+) > .callout-title {
+  padding: 0.58rem 0.95rem 0.25rem;
+  background: transparent;
+  border-bottom: none;
+  color: var(--text-normal);
+  font-weight: 600;
+  line-height: 1.42;
+}
+
+.callout:is(
+  [data-callout="intuition"],
+  [data-callout="pitfall"],
+  [data-callout="theorem"],
+  [data-callout="model"],
+  [data-callout="trick"]
+) > .callout-title .callout-icon {
+  color: var(--text-muted);
+  opacity: 0.75;
+}
+
+.callout:is(
+  [data-callout="intuition"],
+  [data-callout="pitfall"],
+  [data-callout="theorem"],
+  [data-callout="model"],
+  [data-callout="trick"]
+) > .callout-content {
+  padding: 0.2rem 0.95rem 0.7rem;
+}
+
+.callout:is(
+  [data-callout="intuition"],
+  [data-callout="pitfall"],
+  [data-callout="theorem"],
+  [data-callout="model"],
+  [data-callout="trick"]
+) > .callout-content > :first-child {
+  margin-top: 0;
+}
+
+.callout:is(
+  [data-callout="intuition"],
+  [data-callout="pitfall"],
+  [data-callout="theorem"],
+  [data-callout="model"],
+  [data-callout="trick"]
+) > .callout-content > :last-child {
+  margin-bottom: 0;
+}
+
+/* [!intuition] 怎么想到的 */
+.callout[data-callout="intuition"] {
+  --callout-icon: lucide-lightbulb;
+  border-left-color: var(--interactive-accent);
+}
+
+/* [!pitfall] 易错提醒 — muted crimson-umber */
+.callout[data-callout="pitfall"] {
+  --callout-icon: lucide-alert-triangle;
+  border-left-color: #b87676;
+}
+.theme-light .callout[data-callout="pitfall"] {
+  border-left-color: #a85c5c;
+}
+
+/* [!theorem] 定理 / 公式 */
+.callout[data-callout="theorem"] {
+  --callout-icon: lucide-sigma;
+  border-left-color: var(--interactive-accent);
+}
+
+/* [!model] 物理 / 数学模型 */
+.callout[data-callout="model"] {
+  --callout-icon: lucide-atom;
+  border-left-color: var(--interactive-accent);
+}
+
+/* [!trick] 骗分 / 妙解 — muted bronze */
+.callout[data-callout="trick"] {
+  --callout-icon: lucide-zap;
+  border-left-color: #9c8058;
+}
+
+/* --------------------------------------------------------------------------
+   2. Structural [!multi-column], [!blank-container], and [!card] Rules
+   -------------------------------------------------------------------------- */
+.callout[data-callout="multi-column"] {
+  --callout-border-width: 0px;
+  --callout-blend-mode: normal;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0.85rem 0 !important;
+  overflow: visible !important;
+}
+
+.callout[data-callout="multi-column"] > .callout-title {
+  display: none !important;
+}
+
+.callout[data-callout="multi-column"] > .callout-content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: stretch;
+  padding: 2px 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  overflow: visible !important;
+}
+
+.callout[data-callout="multi-column"] > .callout-content > p:empty {
+  display: none;
+}
+
+.callout[data-callout="multi-column"] > .callout-content > .callout {
+  flex: 1 1 250px;
+  min-width: 0;
+  width: auto !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  box-sizing: border-box;
+}
+
+.callout[data-callout="multi-column"][data-callout-metadata="2"] > .callout-content > .callout {
+  flex-basis: max(280px, calc(50% - 10px));
+}
+
+.callout[data-callout="multi-column"][data-callout-metadata="3"] > .callout-content > .callout {
+  flex-basis: max(240px, calc(33.333% - 10px));
+}
+
+.callout[data-callout="multi-column"][data-callout-metadata="4"] > .callout-content > .callout {
+  flex-basis: max(210px, calc(25% - 10px));
+}
+
+.callout[data-callout="blank-container"] {
+  --callout-border-width: 0px;
+  --callout-blend-mode: normal;
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  padding: 0.9rem 1.05rem;
+  box-shadow: none;
+}
+
+.callout[data-callout="blank-container"] > .callout-title {
+  display: none;
+}
+
+.callout[data-callout="blank-container"] > .callout-content {
+  padding: 0;
+}
+
+.callout[data-callout="card"] {
+  --callout-border-width: 0px;
+  --callout-blend-mode: normal;
+  --callout-icon: lucide-layout-grid;
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  padding: 0.9rem 1.05rem;
+  box-shadow: none;
+}
+
+.callout[data-callout="card"] > .callout-title {
+  color: var(--text-normal);
+  font-weight: 600;
+  padding: 0 0 0.45rem;
+}
+
+.callout[data-callout="card"] > .callout-content {
+  padding: 0;
+}
+
+@media (max-width: 640px) {
+  .callout[data-callout="multi-column"] > .callout-content > .callout {
+    flex-basis: 100% !important;
+  }
+}

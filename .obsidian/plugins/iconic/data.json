@@ -1,0 +1,71 @@
+{
+  "biggerIcons": "mobile",
+  "clickableIcons": "desktop",
+  "showAllFileIcons": false,
+  "showAllFolderIcons": false,
+  "minimalFolderIcons": true,
+  "showMarkdownTabIcons": true,
+  "showTitleIcons": true,
+  "showTagPillIcons": false,
+  "showMenuActions": true,
+  "showSuggestionIcons": false,
+  "showQuickSwitcherIcons": true,
+  "showMoveFileIcons": true,
+  "showItemName": "desktop",
+  "useSearchKeywords": "on",
+  "maxSearchResults": 100,
+  "colorPicker1": "list",
+  "colorPicker2": "rgb",
+  "uncolorHover": false,
+  "uncolorDrag": false,
+  "uncolorSelect": false,
+  "uncolorQuick": false,
+  "maxBackups": 2,
+  "dialogState": {
+    "iconMode": true,
+    "emojiMode": false,
+    "rulePage": "file"
+  },
+  "appIcons": {},
+  "tabIcons": {},
+  "fileIcons": {
+    "PROGRESS.md": {
+      "icon": "lucide-clipboard-check",
+      "color": null
+    },
+    "README.md": {
+      "icon": "lucide-book-open",
+      "color": null
+    },
+    "biology": {
+      "icon": "lucide-dna",
+      "color": null
+    },
+    "chemistry": {
+      "icon": "lucide-flask-conical",
+      "color": null
+    },
+    "math": {
+      "icon": "lucide-calculator",
+      "color": null
+    },
+    "physics": {
+      "icon": "lucide-atom",
+      "color": null
+    },
+    "首页.md": {
+      "icon": "lucide-home",
+      "color": null
+    },
+    "骗分导论": {
+      "icon": "lucide-lightbulb",
+      "color": null
+    }
+  },
+  "bookmarkIcons": {},
+  "tagIcons": {},
+  "propertyIcons": {},
+  "ribbonIcons": {},
+  "fileRules": [],
+  "folderRules": []
+}

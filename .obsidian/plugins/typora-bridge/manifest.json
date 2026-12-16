@@ -1,0 +1,9 @@
+{
+  "id": "typora-bridge",
+  "name": "Typora Bridge · Typora 联动桥",
+  "version": "1.0.0",
+  "minAppVersion": "1.15.0",
+  "description": "Open notes or the vault cleanly in Typora and render Typora [TOC] markers in Obsidian Reading View.",
+  "author": "TanPowasd",
+  "isDesktopOnly": true
+}

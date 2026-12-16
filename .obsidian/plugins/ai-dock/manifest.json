@@ -1,0 +1,9 @@
+{
+  "id": "ai-dock",
+  "name": "AI Dock · Antigravity & Gemini",
+  "version": "1.0.0",
+  "minAppVersion": "1.15.0",
+  "description": "Paper & Ink monochrome Antigravity native chat and Gemini App dock inside Obsidian.",
+  "author": "TanPowasd",
+  "isDesktopOnly": true
+}

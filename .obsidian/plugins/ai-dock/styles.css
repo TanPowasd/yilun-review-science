@@ -1,0 +1,494 @@
+/* ============================================================================
+   ai-dock — Minimal Console Monochrome Styles (Unified AI Workbench)
+   ============================================================================ */
+
+.ai-dock-root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  padding: 0 !important;
+  overflow: hidden;
+  background: var(--background-primary);
+}
+
+/* Unified 1-line Workbench Bar */
+.ai-dock-workbench-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  gap: 8px;
+  padding: 4px 10px 0;
+  background: var(--background-primary);
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.ai-dock-mode-tabs {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.ai-dock-tab-btn {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 2px solid transparent !important;
+  box-shadow: none !important;
+  border-radius: 3px 3px 0 0;
+  padding: 5px 10px 6px;
+  margin-bottom: -1px;
+  font-family: var(--font-monospace);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.ai-dock-tab-btn:hover {
+  color: var(--text-normal);
+  background: var(--background-modifier-hover) !important;
+}
+
+.ai-dock-tab-btn.is-active {
+  color: var(--text-normal);
+  font-weight: 600;
+  border-bottom-color: var(--text-normal) !important;
+}
+
+.ai-dock-workbench-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 4px;
+}
+
+.ai-dock-badge {
+  font-family: var(--font-monospace);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 1px 6px;
+  border-radius: 3px;
+  border: 1px solid var(--background-modifier-border);
+  background: transparent;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* Persistent Pane Host */
+.ai-dock-workbench-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.ai-dock-pane {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.ai-dock-pane.is-hidden {
+  display: none !important;
+}
+
+/* Buttons & Icons */
+.ai-dock-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.ai-dock-btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+.ai-dock-btn-icon svg {
+  width: 13px;
+  height: 13px;
+}
+
+.ai-dock-btn {
+  font-size: 11.5px;
+  padding: 2px 7px;
+  height: 24px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.ai-dock-ghost-btn {
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  color: var(--text-muted);
+}
+
+.ai-dock-ghost-btn:hover {
+  background: var(--background-modifier-hover) !important;
+  color: var(--text-normal);
+}
+
+.ai-dock-ghost-btn.is-active {
+  border-color: var(--background-modifier-border) !important;
+  background: var(--background-secondary) !important;
+  color: var(--text-normal);
+}
+
+.ai-dock-icon-only {
+  width: 24px;
+  padding: 0;
+}
+
+/* Slim Pane Control Strip */
+.ai-dock-toolbar {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  gap: 4px;
+  padding: 5px 10px;
+  background: transparent;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.ai-dock-toolbar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ai-dock-selectors {
+  justify-content: flex-start;
+}
+
+.ai-dock-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.ai-dock-actions-end {
+  margin-left: auto;
+}
+
+.ai-dock-select {
+  height: 24px;
+  font-family: var(--font-monospace);
+  font-size: 11.5px;
+  border-radius: 4px;
+  padding: 0 6px;
+  max-width: 185px;
+  background: transparent;
+  border: 1px solid var(--background-modifier-border);
+  box-shadow: none;
+}
+
+/* Antigravity Console Message Feed */
+.ai-dock-feed {
+  flex: 1 1 0%;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ai-dock-empty-state {
+  margin: auto 0;
+  padding: 16px 4px;
+  text-align: left;
+  color: var(--text-muted);
+}
+
+.ai-dock-empty-title {
+  font-family: var(--font-monospace);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-normal);
+  margin-bottom: 4px;
+}
+
+.ai-dock-empty-sub {
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.ai-dock-msg {
+  flex-shrink: 0;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 4px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ai-dock-msg-user {
+  background: var(--background-secondary);
+}
+
+.ai-dock-msg-assistant {
+  background: var(--background-primary);
+}
+
+.ai-dock-msg-role {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-monospace);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.ai-dock-msg-refs {
+  font-weight: 400;
+  font-size: 11px;
+  color: var(--text-faint);
+}
+
+.ai-dock-msg-user-text {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.ai-dock-msg-body {
+  font-size: 13px;
+  line-height: 1.65;
+  user-select: text;
+}
+
+.ai-dock-tools-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ai-dock-tool-chip {
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 3px;
+  background: transparent;
+  font-size: 11.5px;
+}
+
+.ai-dock-tool-summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  cursor: pointer;
+  color: var(--text-muted);
+  list-style: none;
+}
+
+.ai-dock-tool-name {
+  font-family: var(--font-monospace);
+  color: var(--text-normal);
+  font-weight: 500;
+}
+
+.ai-dock-tool-status {
+  margin-left: auto;
+  font-family: var(--font-monospace);
+  font-size: 11px;
+}
+
+.ai-dock-tool-info {
+  margin: 0;
+  padding: 6px 8px;
+  border-top: 1px solid var(--background-modifier-border);
+  font-size: 11.5px;
+  max-height: 180px;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.ai-dock-msg-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 5px;
+  border-top: 1px solid var(--background-modifier-border);
+  font-family: var(--font-monospace);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.ai-dock-reply-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.ai-dock-system-notice {
+  display: flex;
+  align-items: flex-start;
+  flex-shrink: 0;
+  gap: 6px;
+  padding: 6px 8px;
+  border: 1px solid var(--background-modifier-border);
+  border-left: 2px solid var(--text-muted);
+  border-radius: 3px;
+  background: transparent;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* Composer */
+.ai-dock-composer {
+  flex-shrink: 0;
+  padding: 8px 10px 10px;
+  background: transparent;
+  border-top: 1px solid var(--background-modifier-border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ai-dock-attachments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.ai-dock-attachment-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 6px;
+  border-radius: 3px;
+  border: 1px solid var(--background-modifier-border);
+  background: transparent;
+  font-family: var(--font-monospace);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.ai-dock-chip-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  width: 14px;
+  height: 14px;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.ai-dock-chip-remove svg {
+  width: 11px;
+  height: 11px;
+}
+
+.ai-dock-context-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.ai-dock-input-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.ai-dock-prompt-prefix {
+  font-family: var(--font-monospace);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding-top: 6px;
+  line-height: 1.4;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.ai-dock-input {
+  flex: 1 1 auto;
+  resize: vertical;
+  min-height: 54px;
+  max-height: 220px;
+  font-size: 13px;
+  line-height: 1.55;
+  padding: 6px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-primary);
+}
+
+.ai-dock-submit-btn {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 4px;
+  align-self: flex-end;
+  flex-shrink: 0;
+}
+
+/* Gemini Webview Panel */
+.ai-dock-webview-stage {
+  display: flex;
+  flex: 1 1 0%;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ai-dock-webview {
+  display: flex;
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.ai-dock-fallback-banner {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 6px 10px;
+  background: transparent;
+  border-bottom: 1px solid var(--background-modifier-border);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.ai-dock-fallback-banner.is-hidden {
+  display: none;
+}
+
+.ai-dock-fallback-text {
+  flex: 1 1 200px;
+}
+
+.ai-dock-settings-status {
+  padding: 10px 12px;
+  border-radius: 4px;
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-secondary);
+  font-size: 12.5px;
+  margin-bottom: 12px;
+}

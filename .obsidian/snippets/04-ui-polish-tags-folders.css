@@ -1,0 +1,307 @@
+/* ==========================================================================
+   04-ui-polish-tags-folders.css — Paper & Ink Editorial UI Polish
+   Uniform monochrome tag chips, quiet active file indicator, flat 4px image
+   framing + warm dark-mode diagram safeguard (#ebe9e2), flat tables/cards,
+   and quiet monochrome harmonization for yilun-bridge views.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Uniform Monochrome Editorial Tag Chips (zero rainbow tag clutter)
+   -------------------------------------------------------------------------- */
+body:not(.minimal-unstyled-tags) {
+  --tag-radius: 4px;
+  --tag-size: 0.8em;
+  --tag-padding-x: 0.5em;
+  --tag-padding-y: 0.1em;
+  --tag-border-width: 1px;
+  --tag-background: transparent;
+  --tag-background-hover: transparent;
+  --tag-color: var(--text-muted);
+  --tag-color-hover: var(--text-normal);
+  --tag-border-color: var(--background-modifier-border);
+  --tag-border-color-hover: var(--interactive-accent);
+}
+
+a.tag,
+.yilun-tag-pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 4px !important;
+  padding: 0.1em 0.5em;
+  font-size: 0.8em;
+  font-weight: 500;
+  line-height: 1.45;
+  background: transparent !important;
+  color: var(--text-muted) !important;
+  border: 1px solid var(--background-modifier-border) !important;
+  text-decoration: none !important;
+  transition: border-color 120ms ease, color 120ms ease;
+}
+
+a.tag:hover,
+.yilun-tag-pill:hover {
+  border-color: var(--interactive-accent) !important;
+  color: var(--text-normal) !important;
+}
+
+.cm-s-obsidian .cm-hashtag {
+  color: var(--text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   2. Minimal / Console Left Ribbon & Compact Sidebars
+   -------------------------------------------------------------------------- */
+body {
+  --nav-item-padding: 2px 6px;
+  --nav-indentation-guide-width: 1px;
+}
+
+body:not(.hider-ribbon):not(.ribbon-vertical-expand) {
+  --ribbon-width: 34px;
+}
+
+.workspace-ribbon.mod-left:not(.is-collapsed) {
+  width: 34px;
+  flex-basis: 34px;
+  padding: 6px 2px;
+}
+
+.workspace-ribbon.mod-left .side-dock-actions,
+.workspace-ribbon.mod-left .side-dock-settings {
+  gap: 2px;
+}
+
+.workspace-ribbon.mod-left .side-dock-ribbon-action,
+.workspace-ribbon.mod-left .workspace-ribbon-collapse-btn {
+  padding: 4px;
+  opacity: 0.45;
+  transition: opacity 120ms ease, color 120ms ease;
+}
+
+.workspace-ribbon.mod-left .side-dock-ribbon-action:hover,
+.workspace-ribbon.mod-left .workspace-ribbon-collapse-btn:hover {
+  opacity: 0.95;
+}
+
+.workspace-ribbon.mod-left .side-dock-ribbon-action svg {
+  width: 15px;
+  height: 15px;
+}
+
+.mod-left-split,
+.mod-right-split {
+  --header-height: 32px;
+}
+
+.mod-left-split .workspace-tab-header-container,
+.mod-right-split .workspace-tab-header-container {
+  height: 32px;
+  min-height: 32px;
+  padding-top: 0;
+  padding-bottom: 0;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.mod-left-split .workspace-tab-header-container-inner,
+.mod-right-split .workspace-tab-header-container-inner {
+  margin-top: 2px;
+  margin-bottom: 2px;
+  padding-top: 2px;
+  padding-bottom: 2px;
+}
+
+.mod-left-split .workspace-tab-header-inner-icon svg,
+.mod-right-split .workspace-tab-header-inner-icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+.mod-left-split .tree-item-self,
+.mod-right-split .tree-item-self,
+.nav-files-container .tree-item-self {
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.mod-left-split .tree-item-flair,
+.mod-right-split .tree-item-flair {
+  background: transparent;
+  color: var(--text-faint);
+  font-family: var(--font-monospace);
+  font-size: 11px;
+  padding: 0 3px;
+  border-radius: 0;
+}
+
+body:not(.colorful-active) .nav-files-container .tree-item-self.nav-file-title.is-active,
+body:not(.colorful-active) .nav-files-container .tree-item-self.is-active {
+  background-color: var(--background-modifier-hover);
+  color: var(--text-normal);
+  font-weight: 600;
+  box-shadow: inset 2px 0 0 var(--interactive-accent);
+}
+
+.nav-files-container .tree-item-self.nav-folder-title {
+  font-weight: 550;
+}
+
+.nav-files-container .nav-folder-children {
+  border-left: 1px solid color-mix(in srgb, var(--background-modifier-border) 55%, transparent);
+  margin-left: 10px;
+}
+
+/* --------------------------------------------------------------------------
+   3. Flat Image Framing + Warm Dark-Mode Diagram Readability Safeguard
+   -------------------------------------------------------------------------- */
+body {
+  --image-muted: 0.96;
+  --image-radius: 4px;
+}
+
+.markdown-preview-view img:not(.emoji):not(.link-favicon):not(.banner-image),
+.markdown-source-view img:not(.emoji):not(.link-favicon):not(.cm-widgetBuffer):not(.banner-image),
+.popover img:not(.emoji):not(.link-favicon),
+.yilun-note-markdown img:not(.emoji):not(.link-favicon),
+.yilun-embed-body img:not(.emoji):not(.link-favicon),
+img.yilun-rendered-img,
+.yilun-lightbox-img {
+  border-radius: 4px;
+  box-shadow: none !important;
+  transition: opacity 140ms ease, filter 140ms ease;
+}
+
+.theme-dark .markdown-preview-view img:not(.emoji):not(.link-favicon):not(.banner-image):not([src$="#invert"]):not([src$="#blend"]),
+.theme-dark .markdown-source-view img:not(.emoji):not(.link-favicon):not(.cm-widgetBuffer):not(.banner-image):not([src$="#invert"]):not([src$="#blend"]),
+.theme-dark .popover img:not(.emoji):not(.link-favicon):not([src$="#invert"]):not([src$="#blend"]),
+.theme-dark .yilun-note-markdown img:not(.emoji):not(.link-favicon):not([src$="#invert"]):not([src$="#blend"]),
+.theme-dark .yilun-embed-body img:not(.emoji):not(.link-favicon):not([src$="#invert"]):not([src$="#blend"]),
+.theme-dark .yilun-note-view-root img.yilun-rendered-img:not([src$="#invert"]):not([src$="#blend"]),
+.theme-dark img.yilun-rendered-img:not([src$="#invert"]):not([src$="#blend"]),
+.theme-dark .yilun-lightbox-img {
+  background-color: #ebe9e2;
+  padding: 6px;
+  border: 1px solid var(--background-modifier-border);
+  filter: brightness(0.92);
+}
+
+.theme-dark .markdown-preview-view img:not(.emoji):not(.link-favicon):not(.banner-image):not([src$="#invert"]):not([src$="#blend"]):hover,
+.theme-dark .markdown-source-view img:not(.emoji):not(.link-favicon):not(.cm-widgetBuffer):not(.banner-image):not([src$="#invert"]):not([src$="#blend"]):hover,
+.theme-dark .yilun-note-markdown img:not(.emoji):not(.link-favicon):not([src$="#invert"]):not([src$="#blend"]):hover,
+.theme-dark .yilun-embed-body img:not(.emoji):not(.link-favicon):not([src$="#invert"]):not([src$="#blend"]):hover,
+.theme-dark img.yilun-rendered-img:not([src$="#invert"]):not([src$="#blend"]):hover {
+  opacity: 1;
+  filter: brightness(0.96);
+}
+
+.theme-light .markdown-preview-view img:not(.emoji):not(.link-favicon):not(.banner-image),
+.theme-light .markdown-source-view img:not(.emoji):not(.link-favicon):not(.cm-widgetBuffer):not(.banner-image),
+.theme-light .yilun-note-markdown img:not(.emoji):not(.link-favicon),
+.theme-light .yilun-embed-body img:not(.emoji):not(.link-favicon),
+.theme-light img.yilun-rendered-img,
+.theme-light .yilun-lightbox-img {
+  background-color: #ffffff;
+  border: 1px solid var(--background-modifier-border);
+}
+
+/* --------------------------------------------------------------------------
+   4. Flat Tables, Minimal Cards, & Quiet Monochrome yilun-bridge Polish
+   -------------------------------------------------------------------------- */
+.markdown-preview-view:not(.cards) table:not(.calendar):not(.dataview):not(.yilun-csv-table),
+.markdown-rendered:not(.cards) table:not(.calendar):not(.dataview):not(.yilun-csv-table),
+.yilun-note-markdown table:not(.calendar):not(.yilun-csv-table),
+.yilun-embed-body table:not(.calendar):not(.yilun-csv-table) {
+  border-collapse: collapse;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid var(--background-modifier-border);
+  box-shadow: none;
+}
+
+.markdown-preview-view:not(.cards) table:not(.calendar):not(.dataview):not(.yilun-csv-table) th,
+.markdown-rendered:not(.cards) table:not(.calendar):not(.dataview):not(.yilun-csv-table) th,
+.yilun-note-markdown table:not(.calendar):not(.yilun-csv-table) th,
+.yilun-embed-body table:not(.calendar):not(.yilun-csv-table) th {
+  background-color: var(--background-secondary);
+  font-weight: 600;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.markdown-preview-view:not(.cards) table:not(.calendar):not(.dataview):not(.yilun-csv-table) tbody tr:hover,
+.markdown-rendered:not(.cards) table:not(.calendar):not(.dataview):not(.yilun-csv-table) tbody tr:hover,
+.yilun-note-markdown table:not(.calendar):not(.yilun-csv-table) tbody tr:hover,
+.yilun-embed-body table:not(.calendar):not(.yilun-csv-table) tbody tr:hover {
+  background-color: var(--background-secondary);
+}
+
+.cards table.dataview tbody > tr,
+.list-cards .markdown-preview-sizer > div > ul > li {
+  border-radius: 6px !important;
+  box-shadow: none !important;
+  transition: border-color 120ms ease;
+}
+
+.cards table.dataview tbody > tr:hover,
+.list-cards .markdown-preview-sizer > div > ul > li:hover {
+  border-color: var(--background-modifier-border-hover) !important;
+}
+
+/* Harmonize yilun-bridge cards/badges to quiet monochrome Paper & Ink */
+.yilun-dashboard-card,
+.yilun-embed-card {
+  border-radius: 6px;
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-secondary);
+  box-shadow: none;
+}
+
+.yilun-embed-card {
+  border-left: 2px solid var(--interactive-accent);
+}
+
+.yilun-dash-subject-card,
+.yilun-dash-subject-card[data-subject] {
+  border-radius: 6px;
+  border: 1px solid var(--background-modifier-border);
+  border-top: 1px solid var(--background-modifier-border);
+  background: var(--background-primary);
+  box-shadow: none;
+  transition: border-color 120ms ease;
+}
+
+.yilun-dash-subject-card:hover {
+  border-color: var(--background-modifier-border-hover);
+}
+
+.yilun-dash-recent-item {
+  border-radius: 4px;
+  transition: border-color 120ms ease;
+}
+
+.yilun-dash-recent-item:hover {
+  border-color: var(--background-modifier-border-hover);
+}
+
+.yilun-badge,
+.yilun-badge-subject[data-subject],
+.yilun-kind-tag.is-markdown,
+.yilun-kind-tag.is-csv,
+.yilun-kind-tag.is-mermaid,
+.yilun-kind-tag.is-image {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 4px;
+}
+
+.yilun-transclusion {
+  border-left: 2px solid var(--interactive-accent);
+  background: var(--background-secondary);
+  border-radius: 0 4px 4px 0;
+}
+
+body:not(.tabs-modern) .workspace-tab-header.is-active {
+  box-shadow: inset 0 -2px 0 var(--interactive-accent);
+}

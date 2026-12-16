@@ -1,0 +1,314 @@
+/* ==========================================================================
+   05-typora-print-export.css — Paper & Ink Live Preview & Print Export
+   Typora-feel Live Preview gutter heading marks, muted syntax markers,
+   quiet Focus/Typewriter mode (body.typora-focus-mode), flat 4px .typora-toc-card,
+   and crisp A4 white-paper @media print (#222225 ink, #4b6484 links).
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Typora-Feel Live Preview Calm
+   -------------------------------------------------------------------------- */
+@media (min-width: 900px) {
+  .markdown-source-view.mod-cm6.is-live-preview.is-readable-line-width:not(.dashboard) .cm-line.HyperMD-header {
+    position: relative;
+  }
+
+  .markdown-source-view.mod-cm6.is-live-preview.is-readable-line-width:not(.dashboard) .cm-line.HyperMD-header .cm-formatting-header {
+    position: absolute;
+    right: calc(100% + 1.35em);
+    top: 0.16em;
+    font-size: 0.72em;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    line-height: inherit;
+    color: var(--text-faint);
+    opacity: 0.6;
+    user-select: none;
+    pointer-events: auto;
+  }
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .cm-formatting:not(.cm-formatting-code-block):not(.cm-formatting-hashtag) {
+  opacity: 0.42;
+  transition: opacity 140ms ease;
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .cm-line.cm-active .cm-formatting:not(.cm-formatting-code-block):not(.cm-formatting-hashtag) {
+  opacity: 0.78;
+}
+
+/* Flat 4px Editorial [TOC] Card */
+.markdown-preview-view .typora-toc-card,
+.markdown-source-view.mod-cm6 .typora-toc-card {
+  border-radius: 4px;
+  border: 1px solid var(--background-modifier-border);
+  border-left: 2px solid var(--interactive-accent);
+  background: var(--background-secondary);
+  box-shadow: none;
+  transition: border-color 120ms ease;
+}
+
+.markdown-preview-view .typora-toc-card:hover,
+.markdown-source-view.mod-cm6 .typora-toc-card:hover {
+  border-color: var(--background-modifier-border-hover);
+  border-left-color: var(--interactive-accent);
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .cm-line:has(> .typora-toc-card),
+.markdown-source-view.mod-cm6.is-live-preview .cm-embed-block:has(.typora-toc-card) {
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+/* --------------------------------------------------------------------------
+   2. Ultra-Subtle Typora Focus / Typewriter Mode (body.typora-focus-mode)
+   -------------------------------------------------------------------------- */
+body.typora-focus-mode .markdown-source-view.mod-cm6:not(.dashboard) .cm-line:not(.cm-active) {
+  opacity: 0.42;
+  transition: opacity 150ms ease;
+}
+
+body.typora-focus-mode .markdown-source-view.mod-cm6:not(.dashboard) .cm-line.cm-active,
+body.typora-focus-mode .markdown-source-view.mod-cm6:not(.dashboard) .cm-line:hover {
+  opacity: 1;
+}
+
+body.theme-dark.typora-focus-mode .markdown-source-view.mod-cm6:not(.dashboard) .cm-line.cm-active {
+  background-color: rgba(185, 132, 92, 0.05);
+  border-radius: 4px;
+}
+
+body.theme-light.typora-focus-mode .markdown-source-view.mod-cm6:not(.dashboard) .cm-line.cm-active {
+  background-color: rgba(75, 100, 132, 0.04);
+  border-radius: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   3. Publication-Grade A4 White-Paper @media print (Obsidian PDF Export)
+   -------------------------------------------------------------------------- */
+@media print {
+  @page {
+    size: A4;
+    margin: 18mm 16mm;
+  }
+
+  body,
+  body.theme-dark,
+  body.theme-light,
+  .print {
+    --background-primary: #ffffff;
+    --background-primary-alt: #faf9f6;
+    --background-secondary: #f3f2ee;
+    --background-secondary-alt: #e8e6e0;
+    --background-modifier-border: #d6d3cb;
+    --background-modifier-border-hover: #bab6ad;
+    --text-normal: #222225;
+    --text-muted: #61605b;
+    --text-faint: #8c8982;
+    --text-accent: #4b6484;
+    --text-accent-hover: #3a506b;
+    --interactive-accent: #4b6484;
+    --code-background: #f5f4f0;
+    --code-normal: #222225;
+    --blockquote-color: #61605b;
+    --image-muted: 1;
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #222225 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .print,
+  .print .markdown-preview-view,
+  .markdown-preview-view,
+  .markdown-rendered {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #222225 !important;
+    font-size: 10.5pt !important;
+    line-height: 1.68 !important;
+  }
+
+  .print .markdown-preview-sizer,
+  .markdown-preview-view.is-readable-line-width .markdown-preview-sizer > div,
+  .markdown-preview-view.dashboard .markdown-preview-sizer > div {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-inline: 0 !important;
+  }
+
+  .copy-code-button,
+  .edit-block-button,
+  .markdown-embed-link,
+  .collapse-indicator,
+  .metadata-container {
+    display: none !important;
+  }
+
+  .markdown-preview-view h1,
+  .markdown-preview-view h2,
+  .markdown-preview-view h3,
+  .markdown-preview-view h4,
+  .markdown-preview-view h5,
+  .markdown-preview-view h6,
+  .markdown-rendered h1,
+  .markdown-rendered h2,
+  .markdown-rendered h3,
+  .markdown-rendered h4 {
+    color: #18181b !important;
+    text-shadow: none !important;
+    page-break-after: avoid;
+    break-after: avoid;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .markdown-preview-view h1,
+  .markdown-rendered h1 {
+    border-bottom: 1px solid #d6d3cb !important;
+  }
+
+  .markdown-preview-view p,
+  .markdown-rendered p {
+    orphans: 3;
+    widows: 3;
+  }
+
+  .markdown-preview-view a:not(.tag),
+  .markdown-rendered a:not(.tag) {
+    color: #4b6484 !important;
+  }
+
+  .markdown-preview-view blockquote:not(.callout),
+  .markdown-rendered blockquote:not(.callout) {
+    background: transparent !important;
+    color: #61605b !important;
+    border-left: 2px solid #ccc9c0 !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .markdown-preview-view pre:not(.frontmatter),
+  .markdown-rendered pre:not(.frontmatter) {
+    background: #f5f4f0 !important;
+    color: #222225 !important;
+    border: 1px solid #d6d3cb !important;
+    box-shadow: none !important;
+    white-space: pre-wrap !important;
+    word-wrap: break-word !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .markdown-preview-view pre:not(.frontmatter) code,
+  .markdown-rendered pre:not(.frontmatter) code {
+    color: #222225 !important;
+    background: transparent !important;
+  }
+
+  .markdown-preview-view :not(pre) > code,
+  .markdown-rendered :not(pre) > code {
+    background: #f3f2ee !important;
+    color: #222225 !important;
+    border: 1px solid #e3e1da !important;
+  }
+
+  mjx-container[display="true"] {
+    background: #faf9f6 !important;
+    color: #222225 !important;
+    border: 1px solid #e3e1da !important;
+    box-shadow: none !important;
+    overflow-x: visible !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  mjx-container,
+  mjx-container svg {
+    color: #222225 !important;
+  }
+
+  .callout,
+  .typora-toc-card {
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .callout:not([data-callout="multi-column"]),
+  .typora-toc-card {
+    background: #faf9f6 !important;
+    color: #222225 !important;
+    border-color: #d6d3cb !important;
+  }
+
+  .callout[data-callout="intuition"],
+  .callout[data-callout="theorem"],
+  .callout[data-callout="model"],
+  .typora-toc-card {
+    border-left: 2px solid #4b6484 !important;
+  }
+  .callout[data-callout="pitfall"] { border-left: 2px solid #a85c5c !important; }
+  .callout[data-callout="trick"] { border-left: 2px solid #9c8058 !important; }
+
+  .callout-title,
+  .callout-content,
+  .typora-toc-title,
+  .typora-toc-link {
+    color: #222225 !important;
+  }
+
+  table,
+  table.dataview {
+    background: #ffffff !important;
+    color: #222225 !important;
+    border: 1px solid #d6d3cb !important;
+    box-shadow: none !important;
+  }
+
+  thead {
+    display: table-header-group;
+    background: #f3f2ee !important;
+  }
+
+  th,
+  td {
+    color: #222225 !important;
+    border-color: #d6d3cb !important;
+  }
+
+  tr {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  body.theme-dark .markdown-preview-view img:not(.emoji):not(.link-favicon):not(.banner-image),
+  body.theme-dark .markdown-rendered img:not(.emoji):not(.link-favicon):not(.banner-image),
+  body.theme-dark .yilun-note-markdown img:not(.emoji):not(.link-favicon),
+  body.theme-dark .yilun-embed-body img:not(.emoji):not(.link-favicon),
+  body.theme-dark img.yilun-rendered-img,
+  body.theme-light .markdown-preview-view img:not(.emoji):not(.link-favicon):not(.banner-image),
+  body.theme-light .markdown-rendered img:not(.emoji):not(.link-favicon):not(.banner-image),
+  .print img:not(.emoji):not(.link-favicon) {
+    background: transparent !important;
+    background-color: transparent !important;
+    padding: 0 !important;
+    filter: none !important;
+    opacity: 1 !important;
+    box-shadow: none !important;
+    border: 1px solid #e3e1da !important;
+    border-radius: 4px !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  a.tag {
+    border-color: #d6d3cb !important;
+    color: #61605b !important;
+    background: transparent !important;
+  }
+}

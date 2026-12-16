@@ -1,0 +1,191 @@
+/* ==========================================================================
+   02-dashboard-cards.css — Paper & Ink Editorial Dashboards
+   Scoped to cssclasses: [dashboard]. Hides metadata bar, widens canvas to
+   1080px, uses clean typographic headers with 1px hairlines, flat cards
+   (no gradients/rainbow borders/hover-lift/glow), and flat hairline Dataview.
+   ========================================================================== */
+
+/* 1. Hide Frontmatter Properties Bar & Redundant Inline Title on Dashboards */
+.markdown-preview-view.dashboard .metadata-container,
+.markdown-source-view.mod-cm6.is-live-preview.dashboard .metadata-container,
+.markdown-preview-view.dashboard .inline-title,
+.markdown-source-view.mod-cm6.dashboard .inline-title {
+  display: none;
+}
+
+/* 2. Widen Dashboard Canvas to 1080px (compatible with Minimal 9.1.4) */
+.markdown-preview-view.dashboard,
+.markdown-source-view.mod-cm6.dashboard {
+  --line-width: 1080px;
+  --line-width-wide: 1080px;
+  --max-width: min(1080px, 94%);
+  --content-line-width: min(var(--line-width), var(--max-width));
+  --content-margin-start: max(
+    calc(50% - var(--line-width) / 2),
+    calc(50% - var(--max-width) / 2)
+  );
+  --container-table-width: var(--content-line-width);
+  --container-table-max-width: var(--max-width);
+  --container-table-margin: auto;
+  --container-dataview-table-width: var(--content-line-width);
+  --container-img-width: var(--content-line-width);
+}
+
+.markdown-preview-view.dashboard:not(.is-readable-line-width) .markdown-preview-sizer,
+.markdown-source-view.mod-cm6.dashboard:not(.is-readable-line-width) .cm-content {
+  max-width: 1080px;
+  margin-inline: auto;
+}
+
+.markdown-preview-view.dashboard.is-readable-line-width .markdown-preview-sizer > div:has(> .block-language-yilun-dashboard),
+.markdown-preview-view.dashboard.is-readable-line-width .markdown-preview-sizer > div:has(> .block-language-dataview),
+.markdown-source-view.mod-cm6.dashboard.is-readable-line-width .cm-content > div:has(.block-language-yilun-dashboard),
+.markdown-source-view.mod-cm6.dashboard.is-readable-line-width .cm-content > div:has(.block-language-dataview) {
+  width: var(--line-width);
+  max-width: var(--max-width);
+  margin-inline: auto !important;
+}
+
+.markdown-source-view.mod-cm6.dashboard.is-readable-line-width .cm-callout {
+  width: var(--line-width);
+  max-width: var(--max-width);
+  margin-inline: auto !important;
+}
+
+/* 3. Clean Editorial Dashboard Header (Typographic Whitespace + 1px Hairline) */
+.markdown-preview-view.dashboard h1,
+.markdown-source-view.mod-cm6.dashboard .HyperMD-header-1 {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--background-modifier-border);
+  border-radius: 0;
+  box-shadow: none;
+  text-shadow: none;
+  padding: 0.35rem 0 0.85rem;
+  margin-top: 0.5rem;
+  margin-bottom: 1.15rem;
+  letter-spacing: -0.015em;
+  color: var(--text-normal);
+}
+
+.markdown-preview-view.dashboard .el-h1 + .el-blockquote > blockquote {
+  border-left: 2px solid var(--background-modifier-border);
+  background: transparent;
+  color: var(--text-muted);
+  border-radius: 0;
+  padding: 0.35rem 1.05rem;
+  margin-bottom: 1.35rem;
+}
+
+.markdown-preview-view.dashboard h2 {
+  margin-top: 1.65em;
+  margin-bottom: 0.7em;
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.markdown-preview-view.dashboard .callout h2,
+.markdown-preview-view.dashboard .callout h3 {
+  margin-top: 0.1em;
+  margin-bottom: 0.5em;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+/* 4. Flat Paper & Ink Dashboard Cards (high specificity overrides 03 fallbacks) */
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6).dashboard .callout[data-callout="multi-column"] > .callout-content > .callout[data-callout="blank-container"],
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6).dashboard .callout[data-callout="multi-column"] > .callout-content > .callout[data-callout="card"],
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6).dashboard .callout[data-callout="blank-container"],
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6).dashboard .callout[data-callout="card"] {
+  position: relative;
+  border-radius: 6px;
+  padding: 1rem 1.15rem;
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transition: border-color 120ms ease;
+}
+
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6).dashboard .callout[data-callout="multi-column"] > .callout-content > .callout:not([data-callout="blank-container"]):not([data-callout="card"]) {
+  border-radius: 6px;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transition: border-color 120ms ease;
+}
+
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6).dashboard .callout[data-callout="multi-column"] > .callout-content > .callout:hover,
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6).dashboard .callout[data-callout="blank-container"]:hover,
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6).dashboard .callout[data-callout="card"]:hover {
+  border-color: var(--background-modifier-border-hover);
+}
+
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6).dashboard .callout[data-callout="blank-container"] > .callout-content > :first-child,
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6).dashboard .callout[data-callout="card"] > .callout-content > :first-child {
+  margin-top: 0;
+}
+
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6).dashboard .callout[data-callout="blank-container"] > .callout-content > :last-child,
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6).dashboard .callout[data-callout="card"] > .callout-content > :last-child {
+  margin-bottom: 0;
+}
+
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6).dashboard .callout[data-callout="card"] > .callout-title {
+  padding: 0 0 0.5rem;
+  margin-bottom: 0.6rem;
+  border-bottom: 1px solid var(--background-modifier-border);
+  color: var(--text-normal);
+  font-weight: 620;
+}
+
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6).dashboard .callout[data-callout="card"] > .callout-content {
+  padding: 0;
+}
+
+/* 5. Flat Hairline Dataview Tables inside Dashboards */
+.markdown-preview-view.dashboard:not(.cards) .block-language-dataview,
+.markdown-source-view.mod-cm6.dashboard:not(.cards) .block-language-dataview {
+  overflow-x: auto;
+  border-radius: 4px;
+  border: 1px solid var(--background-modifier-border);
+  background: transparent;
+  box-shadow: none;
+}
+
+.markdown-preview-view.dashboard:not(.cards) table.dataview,
+.markdown-source-view.mod-cm6.dashboard:not(.cards) table.dataview {
+  width: 100% !important;
+  min-width: 100%;
+  margin: 0 !important;
+  border-collapse: collapse;
+}
+
+.markdown-preview-view.dashboard:not(.cards) table.dataview thead > tr > th,
+.markdown-source-view.mod-cm6.dashboard:not(.cards) table.dataview thead > tr > th {
+  font-size: 0.84em;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: transparent;
+  padding: 0.62rem 0.85rem;
+  border-bottom: 1px solid var(--background-modifier-border);
+  text-align: left;
+}
+
+.markdown-preview-view.dashboard:not(.cards) table.dataview tbody > tr > td,
+.markdown-source-view.mod-cm6.dashboard:not(.cards) table.dataview tbody > tr > td {
+  padding: 0.56rem 0.85rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--background-modifier-border) 65%, transparent);
+  vertical-align: middle;
+}
+
+.markdown-preview-view.dashboard:not(.cards) table.dataview tbody > tr:last-child > td,
+.markdown-source-view.mod-cm6.dashboard:not(.cards) table.dataview tbody > tr:last-child > td {
+  border-bottom: none;
+}
+
+.markdown-preview-view.dashboard:not(.cards) table.dataview tbody > tr:hover,
+.markdown-source-view.mod-cm6.dashboard:not(.cards) table.dataview tbody > tr:hover {
+  background: var(--background-secondary);
+}

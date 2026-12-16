@@ -1,1 +1,13 @@
-{"cssTheme":"","baseFontSize":16}
+{
+  "cssTheme": "Minimal",
+  "accentColor": "#4b6484",
+  "baseFontSize": 16,
+  "showRibbon": true,
+  "enabledCssSnippets": [
+    "01-typography-cjk-math",
+    "02-dashboard-cards",
+    "03-academic-callouts",
+    "04-ui-polish-tags-folders",
+    "05-typora-print-export"
+  ]
+}

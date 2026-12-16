@@ -1,0 +1,229 @@
+/* ==========================================================================
+   01-typography-cjk-math.css — Paper & Ink Editorial Typography
+   Crisp Windows CJK + Latin stack, line-height 1.75, pure typographic H1-H4
+   hierarchy, scrollable MathJax, clean code blocks, and [literary] mode.
+   ========================================================================== */
+
+body {
+  --tril-cjk-sans: "MiSans", "HarmonyOS Sans SC", "Segoe UI Variable", "Microsoft YaHei UI", sans-serif;
+  --tril-cjk-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "Georgia", "Times New Roman", "KaiTi", serif;
+  --tril-cjk-mono: "JetBrains Mono", "Cascadia Mono", "Consolas", "HarmonyOS Sans SC", "Microsoft YaHei UI", monospace;
+
+  --font-text-theme: var(--tril-cjk-sans);
+  --font-editor-theme: var(--tril-cjk-sans);
+  --font-interface-theme: var(--tril-cjk-sans);
+  --font-monospace-theme: var(--tril-cjk-mono);
+  --font-text: var(--font-text-override), var(--tril-cjk-sans);
+  --font-editor: var(--font-editor-override), var(--font-text-override), var(--tril-cjk-sans);
+
+  --line-height: 1.75;
+  --line-height-normal: 1.75;
+  --line-height-tight: 1.38;
+  --p-spacing: 1.1rem;
+  --heading-spacing: 1.85em;
+
+  --h1-size: 1.72em;
+  --h2-size: 1.36em;
+  --h3-size: 1.16em;
+  --h4-size: 1.04em;
+  --h1-weight: 680;
+  --h2-weight: 640;
+  --h3-weight: 600;
+  --h4-weight: 580;
+  --h1-line-height: 1.32;
+  --h2-line-height: 1.38;
+  --h3-line-height: 1.42;
+  --h4-line-height: 1.46;
+}
+
+.markdown-preview-view,
+.markdown-source-view.mod-cm6 .cm-scroller,
+.yilun-note-markdown,
+.yilun-embed-body {
+  font-family: var(--font-text);
+  line-height: 1.75;
+  letter-spacing: 0.01em;
+  text-rendering: optimizeLegibility;
+}
+
+/* Pure Typographic Hierarchy (no decorative colored bars) */
+.markdown-preview-view:not(.dashboard) h1,
+.markdown-source-view.mod-cm6:not(.dashboard) .HyperMD-header-1,
+.yilun-note-markdown h1,
+.yilun-embed-body h1 {
+  letter-spacing: -0.01em;
+  padding-bottom: 0.32em;
+  margin-bottom: 0.75em;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.markdown-preview-view:not(.dashboard) h2,
+.markdown-source-view.mod-cm6:not(.dashboard) .HyperMD-header-2,
+.yilun-note-markdown h2,
+.yilun-embed-body h2 {
+  letter-spacing: -0.005em;
+  margin-top: 1.55em;
+  margin-bottom: 0.55em;
+  border-bottom: none;
+}
+
+.markdown-preview-view:not(.dashboard) h3,
+.markdown-source-view.mod-cm6:not(.dashboard) .HyperMD-header-3,
+.yilun-note-markdown h3,
+.yilun-embed-body h3 {
+  color: var(--text-normal);
+  margin-top: 1.3em;
+  margin-bottom: 0.45em;
+}
+
+.markdown-preview-view h4,
+.markdown-source-view.mod-cm6 .HyperMD-header-4,
+.yilun-note-markdown h4,
+.yilun-embed-body h4 {
+  color: var(--text-muted);
+}
+
+/* Quiet Editorial Blockquotes */
+.markdown-preview-view blockquote:not(.callout),
+.yilun-note-markdown blockquote:not(.callout),
+.yilun-embed-body blockquote:not(.callout) {
+  border-left: 2px solid var(--background-modifier-border);
+  background: transparent;
+  padding: 0.35em 1.05em;
+  margin: 0.9em 0;
+  border-radius: 0;
+  color: var(--text-muted);
+}
+
+.markdown-preview-view blockquote:not(.callout) p:last-child,
+.yilun-note-markdown blockquote:not(.callout) p:last-child,
+.yilun-embed-body blockquote:not(.callout) p:last-child {
+  margin-bottom: 0;
+}
+
+/* Display MathJax: Clean Scrollable Container */
+mjx-container[display="true"] {
+  display: block !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  margin: 0.8em 0 !important;
+  padding: 0.65em 0.9em !important;
+  border-radius: 4px;
+  background: transparent;
+  border: 1px solid transparent;
+}
+
+mjx-container[display="true"]::-webkit-scrollbar {
+  height: 5px;
+}
+
+mjx-container[display="true"]::-webkit-scrollbar-thumb {
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--text-muted) 28%, transparent);
+}
+
+mjx-container:not([display="true"]) {
+  padding: 0 0.08em;
+}
+
+/* Clean Flat Code Blocks & Inline Code */
+.markdown-preview-view pre:not(.frontmatter),
+.markdown-rendered pre:not(.frontmatter),
+.yilun-note-markdown pre:not(.frontmatter),
+.yilun-embed-body pre:not(.frontmatter) {
+  border-radius: 4px;
+  border: 1px solid var(--background-modifier-border);
+  padding: 0.95em 1.1em;
+  line-height: 1.58;
+  box-shadow: none;
+}
+
+.markdown-preview-view pre:not(.frontmatter) code,
+.markdown-rendered pre:not(.frontmatter) code,
+.markdown-source-view.mod-cm6 .HyperMD-codeblock {
+  font-family: var(--font-monospace);
+  line-height: 1.58;
+}
+
+.markdown-preview-view :not(pre) > code,
+.markdown-rendered :not(pre) > code,
+.yilun-note-markdown :not(pre) > code,
+.yilun-embed-body :not(pre) > code {
+  font-family: var(--font-monospace);
+  font-size: 0.875em;
+  padding: 0.12em 0.36em;
+  border-radius: 4px;
+  border: 1px solid color-mix(in srgb, var(--background-modifier-border) 55%, transparent);
+}
+
+.markdown-preview-view pre:not(.frontmatter) > button.copy-code-button,
+.markdown-rendered pre:not(.frontmatter) > button.copy-code-button {
+  border-radius: 4px;
+  transition: color 120ms ease;
+}
+
+.markdown-preview-view pre:not(.frontmatter) > button.copy-code-button:hover,
+.markdown-rendered pre:not(.frontmatter) > button.copy-code-button:hover {
+  color: var(--text-accent);
+}
+
+/* ==========================================================================
+   Literary Reading Mode: cssclasses: [literary]
+   Designed for 《萤虚》 & 随笔 (serene book-like serif layout)
+   ========================================================================== */
+.markdown-preview-view.literary,
+.markdown-source-view.mod-cm6.literary {
+  --font-text: var(--font-text-override), var(--tril-cjk-serif);
+  --font-editor: var(--font-editor-override), var(--tril-cjk-serif);
+  --line-width: 38rem;
+  --line-height: 1.9;
+  --line-height-normal: 1.9;
+  --p-spacing: 1.35rem;
+}
+
+.markdown-preview-view.literary,
+.markdown-source-view.mod-cm6.literary .cm-scroller {
+  font-family: var(--tril-cjk-serif);
+  line-height: 1.9;
+  letter-spacing: 0.02em;
+}
+
+.markdown-preview-view.literary h1 {
+  text-align: center;
+  font-weight: 680;
+  border-bottom: none;
+  margin-top: 0.8em;
+  margin-bottom: 1.15em;
+  padding-bottom: 0.55em;
+}
+
+.markdown-preview-view.literary h1::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 1px;
+  margin: 0.6em auto 0;
+  background: var(--background-modifier-border);
+}
+
+.markdown-preview-view.literary h2 {
+  border-bottom: none;
+  margin-top: 2em;
+  font-weight: 640;
+}
+
+.markdown-preview-view.literary blockquote:not(.callout) {
+  border-left: 2px solid var(--background-modifier-border);
+  background: transparent;
+  font-style: italic;
+  padding: 0.5em 1.2em;
+}
+
+.markdown-preview-view.literary hr {
+  border: none;
+  height: 1px;
+  margin: 2.2em auto;
+  width: 38%;
+  background: var(--background-modifier-border);
+}
